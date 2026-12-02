@@ -1,1094 +1,332 @@
 <!doctype html>
-<html lang="en">
+<html lang="en-AU" class="no-js">
 <head>
-  <meta charset="utf-8">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CSI Sydney Youth</title>
+<meta name="description" content="CSI Sydney Youth is the young adults group of CSI Church Sydney. A youth-led English service on the third Sunday, and Youth Connect, a monthly Bible study.">
+<meta name="theme-color" content="#0F1115">
+<meta name="color-scheme" content="dark">
+<meta property="og:type" content="website">
+<meta property="og:title" content="CSI Sydney Youth">
+<meta property="og:description" content="Faith, fellowship and friendship for young adults of CSI Church Sydney.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230F1115'/%3E%3Cpath d='M18 54V34a14 14 0 0 1 28 0v20z' fill='none' stroke='%23FA6A3A' stroke-width='3'/%3E%3Cpath d='M32 5v12M27 10h10' stroke='%23FEA945' stroke-width='3'/%3E%3C/svg%3E">
 
-  <meta
-    name="viewport"
-    content="width=device-width, initial-scale=1"
-  >
+<!-- Stops a white flash and tells the CSS that scripts are running. -->
+<script>document.documentElement.className = 'js';</script>
+<style>html{background:#0F1115;color-scheme:dark}</style>
 
-  <meta
-    name="theme-color"
-    content="#0b0b0c"
-  >
-
-  <meta
-    name="description"
-    content="CSI Sydney Youth — a youth community connected to CSI Church Sydney in Blacktown, NSW."
-  >
-
-  <title>CSI Sydney Youth — Faith. Community. Purpose.</title>
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-  <link
-    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap"
-    rel="stylesheet"
-  >
-
-  <link rel="stylesheet" href="index.css">
+<link rel="preload" as="image" href="assets/crest.png?v=1">
+<link rel="stylesheet" href="styles.css?v=1">
 </head>
 
-<body>
-  <a class="skip-link" href="#main">Skip to content</a>
+<body data-page="home">
 
-  <div class="scroll-progress" aria-hidden="true">
-    <span class="scroll-progress-bar" id="scroll-progress"></span>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<!-- ============================================================
+     NAVIGATION
+     ============================================================ -->
+<header class="site-nav" data-nav>
+  <a class="brand" href="#open" aria-label="CSI Sydney Youth, back to the start">
+    <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+      <path d="M18 54V34a14 14 0 0 1 28 0v20z" fill="none" stroke="currentColor" stroke-width="3" opacity=".7"/>
+      <path d="M32 5v12M27 10h10" fill="none" stroke="currentColor" stroke-width="3"/>
+    </svg>
+    <span class="brand-name">CSI Sydney Youth</span>
+  </a>
+
+  <nav class="nav-links" aria-label="Main">
+    <a href="index.html" aria-current="page">Home</a>
+    <a href="events.html">Events</a>
+    <a href="#visit" data-chapter-link="visit">Visit</a>
+    <a href="#contact" data-chapter-link="contact">Message us</a>
+  </nav>
+
+  <button type="button" class="motion-switch" data-motion-switch aria-pressed="true">
+    <span class="motion-switch-label">Animations</span>
+    <span class="motion-switch-ui" aria-hidden="true"></span>
+  </button>
+</header>
+
+<nav class="chapters" aria-label="Chapters" data-chapters>
+  <ul class="chapters-list">
+    <li><a href="#open" data-chapter="open">Arrive</a></li>
+    <li><a href="#gather" data-chapter="gather">Gather</a></li>
+    <li><a href="#room" data-chapter="room">What we do</a></li>
+    <li><a href="#dates" data-chapter="dates">Next dates</a></li>
+    <li><a href="#visit" data-chapter="visit">Visit</a></li>
+    <li><a href="#face" data-chapter="face">Benjy</a></li>
+    <li><a href="#contact" data-chapter="contact">Message us</a></li>
+  </ul>
+  <div class="chapters-progress" role="progressbar" aria-label="Page progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-progress>
+    <span class="chapters-progress-fill"></span>
   </div>
+</nav>
 
-  <div class="site-shell" id="site-shell">
+<!-- ============================================================
+     THE FILM
+     Default (no scripts, reduced motion): scenes stack as a normal page.
+     With scripts: site.js adds .is-cinematic, pins .stage inside .runway
+     and drives everything from one scroll-linked playhead.
+     ============================================================ -->
+<main id="main" tabindex="-1">
+<div class="film" data-film>
+<div class="runway" data-runway>
+<div class="stage" data-stage>
 
-    <!-- =====================================================
-         HEADER
-    ====================================================== -->
+  <!-- Decorative layers (hidden from assistive technology) -->
+  <canvas class="layer layer-embers" data-embers aria-hidden="true"></canvas>
+  <div class="layer layer-light" data-light aria-hidden="true"></div>
+  <div class="layer layer-grain" data-grain aria-hidden="true"></div>
 
-    <header class="site-header" id="site-header">
-      <a
-        class="brand magnetic"
-        href="#top"
-        aria-label="CSI Sydney Youth home"
-        data-magnetic="0.12"
-      >
-        <span class="brand-mark" aria-hidden="true">
-          <span>+</span>
-        </span>
+  <!-- The arch: drawn from the logo's measured geometry (logo pixel space) -->
+  <svg class="arch-art" data-arch viewBox="540 340 916 1240" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="arch-grad" gradientUnits="userSpaceOnUse" x1="575" y1="440" x2="1420" y2="1556">
+        <stop offset="0" stop-color="#FEA945"/>
+        <stop offset=".35" stop-color="#FE6B61"/>
+        <stop offset=".72" stop-color="#FA6A3A"/>
+        <stop offset="1" stop-color="#E82F2A"/>
+      </linearGradient>
+      <filter id="halo" x="-150%" y="-150%" width="400%" height="400%">
+        <feGaussianBlur stdDeviation="16"/>
+      </filter>
+    </defs>
 
-        <span class="brand-copy">
-          <span class="brand-name">CSI SYDNEY</span>
-          <span class="brand-sub">YOUTH</span>
-        </span>
-      </a>
+    <!-- The single ember that starts the film -->
+    <g class="ember" data-ember>
+      <circle class="ember-glow" cx="997.25" cy="1554" r="26" fill="#FEA945" filter="url(#halo)"/>
+      <circle class="ember-core" cx="997.25" cy="1554" r="8" fill="#FEA945"/>
+    </g>
 
-      <nav
-        class="desktop-nav"
-        aria-label="Primary navigation"
-      >
-        <a class="nav-link is-active" href="#top">
-          Home
-        </a>
+    <!-- Arch outline: two halves that rise together from the bottom centre -->
+    <g class="arch-lines" fill="none" stroke="url(#arch-grad)" stroke-width="7" stroke-linecap="round">
+      <path class="arch-path arch-left" data-arch-path pathLength="1" d="M997.25 1554H575V857.5A422.25 422.25 0 0 1 915 443.3"/>
+      <path class="arch-path arch-right" data-arch-path pathLength="1" d="M997.25 1554H1419.5V857.5A422.25 422.25 0 0 0 1081 443.6"/>
+    </g>
 
-        <a class="nav-link" href="#community">
-          About
-        </a>
+    <!-- Cross above the apex -->
+    <g class="cross-halo" data-cross-halo fill="#FEA945" filter="url(#halo)">
+      <rect x="989.5" y="361" width="20" height="156"/>
+      <rect x="948" y="403" width="104" height="20"/>
+    </g>
+    <g class="cross" data-cross fill="#FEA945">
+      <rect x="989.5" y="361" width="20" height="156"/>
+      <rect x="948" y="403" width="104" height="20"/>
+    </g>
 
-        <a class="nav-link" href="#youth-connect">
-          Youth Connect
-        </a>
+    <!-- The CSI crest -->
+    <g class="crest" data-crest>
+      <image href="assets/crest.png?v=1" x="705" y="601" width="584" height="584" preserveAspectRatio="xMidYMid meet"/>
+    </g>
 
-        <a class="nav-link" href="#story">
-          Community
-        </a>
+    <!-- Five generic silhouettes, traced from the logo as drawable lines -->
+    <g class="silhouettes" data-silhouettes fill="none" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round">
+      <g class="sil" data-sil="1" stroke="#F2A11E">
+        <path pathLength="1" d="M786 1468Q778 1454 774 1450Q770 1446 752 1440Q734 1434 727.5 1429Q721 1424 721 1418.5Q721 1413 723 1410Q725 1407 734 1405Q743 1403 743.5 1396Q744 1389 743 1381.5Q742 1374 743 1368Q744 1362 740 1358.5Q736 1355 735 1350Q734 1345 729.5 1338Q725 1331 725 1325Q725 1319 722 1315Q719 1311 716.5 1310Q714 1309 703 1308Q692 1307 688.5 1307.5Q685 1308 670.5 1314Q656 1320 648.5 1332Q641 1344 641.5 1355.5Q642 1367 646.5 1376Q651 1385 660.5 1394Q670 1403 670 1408.5Q670 1414 665.5 1416Q661 1418 657 1423.5Q653 1429 636 1435Q619 1441 613.5 1445Q608 1449 603.5 1456.5Q599 1464 596.5 1471.5Q594 1479 592 1489.5Q590 1500 586.5 1507.5L583 1515"/>
+      </g>
+      <g class="sil" data-sil="2" stroke="#F27C4E">
+        <path pathLength="1" d="M876 1332Q889 1333 893.5 1337.5Q898 1342 899 1344Q900 1346 901 1360Q902 1374 904 1378.5Q906 1383 904 1398Q902 1413 900 1415Q898 1417 894.5 1417.5Q891 1418 889.5 1419.5Q888 1421 888 1427Q888 1433 898 1440.5Q908 1448 911.5 1448Q915 1448 916.5 1449.5L918 1451"/>
+        <path pathLength="1" d="M823 1368Q822 1390 823.5 1392.5Q825 1395 826.5 1401.5Q828 1408 831 1412Q834 1416 838 1417.5Q842 1419 844 1422L846 1425"/>
+        <path pathLength="1" d="M937 1471Q931 1480 927.5 1481.5Q924 1483 920.5 1486.5Q917 1490 914 1499.5Q911 1509 909.5 1516.5Q908 1524 908.5 1525L909 1526"/>
+        <path pathLength="1" d="M845 1427Q844 1434 839 1438.5Q834 1443 833 1445Q832 1447 818 1451.5Q804 1456 796 1462L788 1468"/>
+        <path pathLength="1" d="M876 1332Q869 1328 857 1330Q845 1332 837.5 1338.5Q830 1345 827.5 1351Q825 1357 824.5 1362L824 1367"/>
+        <path pathLength="1" d="M787 1469Q788 1479 792 1491Q796 1503 797.5 1511.5L799 1520"/>
+        <path pathLength="1" d="M876 1332Q869 1345 866.5 1347L864 1349"/>
+      </g>
+      <g class="sil" data-sil="3" stroke="#EF6A56">
+        <path pathLength="1" d="M1071 1485Q1060 1480 1056.5 1475.5Q1053 1471 1052.5 1468.5Q1052 1466 1053.5 1464Q1055 1462 1054.5 1456Q1054 1450 1052 1446.5Q1050 1443 1050 1439Q1050 1435 1043 1425Q1036 1415 1033.5 1402.5Q1031 1390 1027.5 1381.5Q1024 1373 1019 1367Q1014 1361 1006.5 1358Q999 1355 989.5 1355Q980 1355 975 1356.5Q970 1358 965.5 1361Q961 1364 956 1370.5Q951 1377 948.5 1388Q946 1399 946 1406Q946 1413 944 1417.5Q942 1422 941.5 1432.5Q941 1443 938.5 1451.5Q936 1460 936.5 1464.5L937 1469"/>
+      </g>
+      <g class="sil" data-sil="4" stroke="#F27F4A">
+        <path pathLength="1" d="M1072 1484Q1076 1477 1080 1473Q1084 1469 1101 1462.5Q1118 1456 1124 1450Q1130 1444 1130 1440.5Q1130 1437 1128.5 1434Q1127 1431 1121 1430.5Q1115 1430 1112 1428Q1109 1426 1106.5 1415.5Q1104 1405 1102 1401.5Q1100 1398 1102 1393Q1104 1388 1104 1376L1104 1364"/>
+        <path pathLength="1" d="M1208 1453Q1217 1437 1215.5 1423.5Q1214 1410 1206.5 1397Q1199 1384 1196 1370Q1193 1356 1189 1349Q1185 1342 1181 1338Q1177 1334 1168.5 1330.5Q1160 1327 1146 1328Q1132 1329 1120.5 1333Q1109 1337 1105 1341.5Q1101 1346 1100 1349.5L1099 1353"/>
+        <path pathLength="1" d="M1105 1363Q1108 1360 1107 1357.5Q1106 1355 1103 1354.5L1100 1354"/>
+        <path pathLength="1" d="M1082 1521Q1081 1513 1076.5 1499.5L1072 1486"/>
+      </g>
+      <g class="sil" data-sil="5" stroke="#E96B40">
+        <path pathLength="1" d="M1298 1287Q1314 1291 1322 1294.5Q1330 1298 1335 1303.5Q1340 1309 1343.5 1315.5Q1347 1322 1349.5 1336Q1352 1350 1347 1366.5Q1342 1383 1336 1391Q1330 1399 1331 1405.5Q1332 1412 1334 1414Q1336 1416 1343 1417.5Q1350 1419 1351.5 1422Q1353 1425 1355.5 1427Q1358 1429 1369 1431Q1380 1433 1389 1436Q1398 1439 1403.5 1443.5Q1409 1448 1410 1451.5L1411 1455"/>
+        <path pathLength="1" d="M1243 1332Q1242 1361 1240 1366.5Q1238 1372 1238 1375Q1238 1378 1241 1383.5Q1244 1389 1246.5 1399Q1249 1409 1251.5 1410.5Q1254 1412 1262 1412.5Q1270 1413 1272 1415Q1274 1417 1274.5 1422Q1275 1427 1270 1431.5Q1265 1436 1263 1439.5Q1261 1443 1250.5 1448Q1240 1453 1233 1454.5L1226 1456"/>
+        <path pathLength="1" d="M1297 1287Q1270 1293 1264 1296Q1258 1299 1250.5 1301Q1243 1303 1238.5 1311Q1234 1319 1234.5 1323Q1235 1327 1238.5 1329L1242 1331"/>
+        <path pathLength="1" d="M1258 1538Q1249 1496 1245.5 1486.5Q1242 1477 1237 1472Q1232 1467 1222.5 1463.5Q1213 1460 1211 1457L1209 1454"/>
+      </g>
+    </g>
+  </svg>
 
-        <a class="nav-link" href="#social">
-          Gallery
-        </a>
-      </nav>
+  <!-- ==========================================================
+       SCENES
+       ========================================================== -->
+  <div class="scenes">
 
-      <div class="header-actions">
-        <a
-          class="header-contact magnetic"
-          href="mailto:committee@csichurchsydney.org"
-          data-magnetic="0.08"
-        >
-          <span>Connect</span>
-          <span aria-hidden="true">↗</span>
-        </a>
-
-        <button
-          class="menu-toggle"
-          type="button"
-          aria-expanded="false"
-          aria-controls="mobile-menu"
-          aria-label="Open menu"
-        >
-          <span></span>
-          <span></span>
-        </button>
+    <!-- Scene 1: cold open -->
+    <section class="scene scene-open" id="open" data-scene="open" aria-labelledby="open-title">
+      <div class="scene-inner">
+        <h1 class="title" id="open-title" data-title>
+          <span class="title-csi" data-title-part>CSI</span>
+          <span class="title-sydney" data-title-part>Sydney</span>
+          <span class="title-youth" data-title-part>Youth</span>
+        </h1>
+        <p class="open-lede" data-open-lede>Faith, fellowship and friendship for young adults of CSI Church Sydney.</p>
+        <p class="open-glance" data-open-glance>Join us on the third Sunday of each month for the youth-led English service at 9 AM, St Francis of Assisi Chapel, La Valette, Blacktown.</p>
+        <p class="open-actions" data-open-actions>
+          <a class="btn btn-primary" href="https://www.instagram.com/csichurchsydneyyouth/" target="_blank" rel="noopener" data-magnetic>Message us on Instagram<span class="visually-hidden"> (opens in a new tab)</span></a>
+          <button type="button" class="btn btn-quiet" data-skip-intro>Skip intro</button>
+        </p>
+        <p class="scroll-cue" data-scroll-cue>Scroll to step inside</p>
       </div>
-    </header>
+    </section>
 
-    <!-- =====================================================
-         MOBILE MENU
-    ====================================================== -->
-
-    <div
-      class="mobile-menu"
-      id="mobile-menu"
-      aria-hidden="true"
-      inert
-    >
-      <div class="mobile-menu-backdrop"></div>
-
-      <div class="mobile-menu-inner">
-        <div class="mobile-menu-top">
-          <p class="eyebrow eyebrow-light">
-            CSI SYDNEY YOUTH / MENU
-          </p>
-
-          <span class="mobile-menu-number">
-            01—05
-          </span>
-        </div>
-
-        <nav
-          class="mobile-menu-nav"
-          aria-label="Mobile navigation"
-        >
-          <a href="#top">
-            <span>01</span>
-            <strong>Home</strong>
-          </a>
-
-          <a href="#community">
-            <span>02</span>
-            <strong>About</strong>
-          </a>
-
-          <a href="#youth-connect">
-            <span>03</span>
-            <strong>Youth Connect</strong>
-          </a>
-
-          <a href="#story">
-            <span>04</span>
-            <strong>Community</strong>
-          </a>
-
-          <a href="#social">
-            <span>05</span>
-            <strong>Gallery</strong>
-          </a>
-        </nav>
-
-        <div class="mobile-menu-bottom">
-          <a
-            class="button button-light magnetic"
-            href="mailto:committee@csichurchsydney.org"
-            data-magnetic="0.1"
-          >
-            <span>Contact the church</span>
-            <span aria-hidden="true">↗</span>
-          </a>
-
-          <p>
-            THAT THEY ALL MAY BE ONE
-          </p>
-        </div>
+    <!-- Scene 2: threshold -->
+    <section class="scene scene-threshold" id="threshold" data-scene="threshold" aria-labelledby="threshold-title">
+      <div class="scene-inner">
+        <h2 class="threshold-line" id="threshold-title" data-reveal="words">If you are in Sydney, you are welcome.</h2>
       </div>
-    </div>
+    </section>
 
-    <main id="main">
+    <!-- Scene 3: two or three -->
+    <section class="scene scene-gather" id="gather" data-scene="gather" aria-labelledby="gather-title">
+      <div class="scene-inner">
+        <h2 class="visually-hidden" id="gather-title">Who we are</h2>
+        <figure class="verse">
+          <blockquote class="verse-text">
+            <p data-reveal="words">For where two or three gather in my name, there am I with them.</p>
+          </blockquote>
+          <figcaption class="verse-cite">Matthew 18:20, NIV</figcaption>
+        </figure>
+        <p class="gather-note" data-gather-note>We are young adults of CSI Church Sydney, meeting to grow together in Christ.</p>
+      </div>
+    </section>
 
-      <!-- ===================================================
-           HERO
-      ==================================================== -->
+    <!-- Scene 4: the room -->
+    <section class="scene scene-room" id="room" data-scene="room" aria-labelledby="room-title">
+      <div class="scene-inner">
+        <h2 class="room-title" id="room-title">What we do</h2>
+        <ul class="room-list">
+          <li class="room-item" data-lit>
+            <h3>Youth-led English service</h3>
+            <p>On the third Sunday of every month, the young adults lead the English service. We do the readings, choose the hymns, help with the offertory and lead the music.</p>
+          </li>
+          <li class="room-item" data-lit>
+            <h3>Youth Connect</h3>
+            <p>Our monthly Bible study. It follows the service on the third Sunday, usually from 12 PM. The venue changes from month to month, so check Events or message us first.</p>
+          </li>
+        </ul>
+        <p class="room-close" data-lit>Food, fellowship, games. Bring your friends.</p>
+      </div>
+    </section>
 
-      <section
-        class="hero section-dark"
-        id="top"
-        aria-labelledby="hero-title"
-      >
-        <div
-          class="hero-media media-frame"
-          data-parallax="0.08"
-        >
-          <img
-            src="https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=2200&q=88"
-            alt="Friends standing together outdoors at dusk"
-            fetchpriority="high"
-            decoding="async"
-          >
-
-          <div class="image-fallback" aria-hidden="true"></div>
+    <!-- Scene 5: next dates -->
+    <section class="scene scene-dates" id="dates" data-scene="dates" aria-labelledby="dates-title">
+      <div class="scene-inner">
+        <h2 class="dates-title" id="dates-title">Next dates</h2>
+        <div class="date-cards">
+          <article class="date-card" data-card="service">
+            <h3>Youth-led English service</h3>
+            <p class="date-big" data-next-service>Every third Sunday</p>
+            <p class="date-meta">9 AM at St Francis of Assisi Chapel, La Valette, 175 Walters Road, Blacktown NSW 2148.</p>
+          </article>
+          <article class="date-card" data-card="connect">
+            <h3>Youth Connect</h3>
+            <p class="date-big" data-next-connect>Every third Sunday, after the service</p>
+            <p class="date-meta" data-connect-note>Usually from 12 PM. Youth Connect usually takes a break in December and January.</p>
+          </article>
         </div>
+        <p class="dates-more"><a class="link" href="events.html">See all events</a></p>
+      </div>
+    </section>
 
-        <div class="hero-overlay"></div>
+    <!-- Scene 5b: where -->
+    <section class="scene scene-visit" id="visit" data-scene="visit" aria-labelledby="visit-title">
+      <div class="scene-inner">
+        <h2 class="visit-title" id="visit-title">Where to find us</h2>
+        <address class="visit-address">
+          St Francis of Assisi Chapel, La Valette<br>
+          175 Walters Road, Blacktown NSW 2148
+        </address>
+        <p class="visit-note">The chapel is on the La Valette site. The service starts at 9 AM on the third Sunday. First time? Message us on Instagram before you come and ask us anything.</p>
 
-        <div
-          class="hero-spotlight"
-          id="hero-spotlight"
-          aria-hidden="true"
-        ></div>
-
-        <div
-          class="hero-gridlines"
-          aria-hidden="true"
-        ></div>
-
-        <div
-          class="hero-glow"
-          aria-hidden="true"
-        ></div>
-
-        <div
-          class="hero-noise"
-          aria-hidden="true"
-        ></div>
-
-        <div class="hero-content page-width">
-
-          <div class="hero-kicker reveal-up">
-            <span class="status-dot"></span>
-
-            <span>
-              CSI CHURCH SYDNEY / BLACKTOWN, NSW
-            </span>
-
-            <span class="hero-kicker-line"></span>
-
-            <span class="hero-kicker-live">
-              COMMUNITY
-            </span>
+        <div class="map" data-map data-embed="https://www.google.com/maps?q=175+Walters+Road+Blacktown+NSW+2148&amp;output=embed">
+          <div class="map-poster" data-map-poster>
+            <p class="map-poster-address">175 Walters Road, Blacktown</p>
+            <button type="button" class="btn btn-primary" data-map-load>Load the map</button>
+            <p class="map-privacy">Loading the map connects to Google.</p>
           </div>
-
-          <div class="hero-lockup">
-
-            <p class="hero-side-label reveal-up">
-              A YOUTH COMMUNITY
-              <br>
-              ROOTED IN CHRIST
-            </p>
-
-            <h1
-              id="hero-title"
-              class="hero-title"
-            >
-              <span class="hero-title-line reveal-up">
-                CSI
-              </span>
-
-              <span class="hero-title-line reveal-up delay-1">
-                SYDNEY
-                <em>YOUTH</em>
-              </span>
-            </h1>
-          </div>
-
-          <div class="hero-bottom reveal-up delay-2">
-
-            <div class="hero-bottom-copy">
-              <span class="hero-bottom-index">
-                01 / 09
-              </span>
-
-              <p>
-                Faith in the middle of real life.
-                <br>
-                Friendship that makes room for you.
-              </p>
-            </div>
-
-            <a
-              href="#community"
-              class="scroll-cue"
-              aria-label="Scroll to explore the homepage"
-            >
-              <span>SCROLL TO EXPLORE</span>
-
-              <span
-                class="cue-arrow"
-                aria-hidden="true"
-              >
-                ↓
-              </span>
-            </a>
-          </div>
+          <iframe class="map-frame" data-map-frame title="Map showing 175 Walters Road, Blacktown NSW 2148" loading="lazy" referrerpolicy="no-referrer-when-downgrade" hidden></iframe>
         </div>
+        <p class="map-links">
+          <a class="link" href="https://www.google.com/maps/search/?api=1&amp;query=175+Walters+Road+Blacktown+NSW+2148" target="_blank" rel="noopener">Open in Google Maps<span class="visually-hidden"> (opens in a new tab)</span></a>
+          <a class="link" href="https://maps.apple.com/?q=175+Walters+Road+Blacktown+NSW+2148" target="_blank" rel="noopener">Open in Apple Maps<span class="visually-hidden"> (opens in a new tab)</span></a>
+        </p>
+      </div>
+    </section>
 
-        <div class="hero-corner hero-corner-top">
-          SYD / WEST
-        </div>
+    <!-- Scene 5c: recently -->
+    <section class="scene scene-recently" id="recently" data-scene="recently" aria-labelledby="recently-title">
+      <div class="scene-inner">
+        <h2 class="recently-title" id="recently-title">Recently</h2>
+        <!-- site.js and events.js rebuild this list from events-data.js. These two entries are the no-script fallback. -->
+        <ul class="recent-list" data-recent>
+          <li class="recent-item">
+            <time class="recent-date" datetime="2026-11-15">15 November 2026</time>
+            <span class="recent-name">Youth Connect: Daniel (Part 2)</span>
+            <span class="recent-place">Bungarribee Park, Blacktown, 12 PM</span>
+          </li>
+          <li class="recent-item">
+            <time class="recent-date" datetime="2026-10-18">18 October 2026</time>
+            <span class="recent-name">Youth Connect: Daniel</span>
+            <span class="recent-place">Bungarribee Park, Blacktown, 12 PM</span>
+          </li>
+        </ul>
+      </div>
+    </section>
 
-        <div class="hero-corner hero-corner-bottom">
-          BLACKTOWN / NSW
-        </div>
-      </section>
-
-      <!-- ===================================================
-           WHO WE ARE
-      ==================================================== -->
-
-      <section
-        class="statement section-cream section-surface"
-        id="community"
-        aria-labelledby="community-title"
-      >
-        <div class="ambient-orb ambient-orb-light" aria-hidden="true"></div>
-
-        <div class="page-width statement-grid">
-
-          <div class="statement-meta reveal-up">
-            <p class="eyebrow">
-              01 / WHO WE ARE
-            </p>
-
-            <p class="meta-copy">
-              PART OF CSI CHURCH SYDNEY
-              <br>
-              175 WALTERS ROAD / BLACKTOWN
-            </p>
-
-            <div class="meta-scroll-line">
-              <span></span>
-              <small>ESTABLISHED COMMUNITY</small>
-            </div>
+    <!-- Scene 6: a face -->
+    <section class="scene scene-face" id="face" data-scene="face" aria-labelledby="face-title">
+      <div class="scene-inner">
+        <figure class="portrait" data-portrait>
+          <div class="portrait-frame">
+            <img src="assets/benjamin-roy.jpg?v=1" alt="Benjamin Roy wearing a red beanie and sunglasses, with mountains behind him" width="800" height="1000" loading="lazy" decoding="async">
           </div>
-
-          <div class="statement-copy">
-
-            <div class="section-index-floating">
-              <span>01</span>
-              <span>IDENTITY</span>
-            </div>
-
-            <h2
-              id="community-title"
-              class="display-heading reveal-up"
-            >
-              Not just a service.
-              <br>
-              <span>A place to belong.</span>
-            </h2>
-
-            <p class="lead reveal-up delay-1">
-              CSI Sydney Youth is part of CSI Church Sydney,
-              a congregation shaped by faith, fellowship and
-              the wider story of the Church of South India.
-              The youth ministry creates space for young people
-              to worship, build friendships, talk honestly about
-              faith and step into leadership.
-            </p>
-
-            <div class="statement-footer reveal-up delay-2">
-
-              <div class="statement-line">
-                <span></span>
-
-                <span>
-                  “THAT THEY ALL MAY BE ONE”
-                </span>
-              </div>
-
-              <span class="statement-number">
-                01
-              </span>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ===================================================
-           YOUTH CONNECT
-      ==================================================== -->
-
-      <section
-        class="youth-connect section-dark"
-        id="youth-connect"
-        aria-labelledby="connect-title"
-      >
-        <div class="connect-noise" aria-hidden="true"></div>
-
-        <div
-          class="connect-spotlight"
-          id="connect-spotlight"
-          aria-hidden="true"
-        ></div>
-
-        <div class="connect-scanline" aria-hidden="true"></div>
-
-        <div class="page-width connect-layout">
-
-          <div class="connect-intro">
-            <p class="eyebrow eyebrow-light reveal-up">
-              02 / THE MOMENT
-            </p>
-
-            <p class="intro-label reveal-up delay-1">
-              MONTHLY / THIRD SUNDAY
-            </p>
-
-            <div class="connect-intro-marker reveal-up delay-2">
-              <span></span>
-              <small>
-                SAVE THE DATE
-              </small>
-            </div>
-          </div>
-
-          <div class="connect-main">
-
-            <div
-              class="date-stack reveal-up"
-              aria-hidden="true"
-            >
-              <span class="date-word">
-                THIRD
-              </span>
-
-              <span class="date-word serif">
-                SUNDAY
-              </span>
-
-              <span class="date-rule"></span>
-
-              <span class="date-sub">
-                EVERY MONTH
-              </span>
-            </div>
-
-            <div class="connect-orbit" aria-hidden="true">
-              <span class="orbit-dot orbit-dot-one"></span>
-              <span class="orbit-dot orbit-dot-two"></span>
-            </div>
-
-            <div class="connect-title-wrap">
-
-              <div class="connect-title-kicker reveal-up">
-                <span>REGULAR YOUTH GATHERING</span>
-                <span></span>
-              </div>
-
-              <h2
-                id="connect-title"
-                class="connect-title reveal-up delay-1"
-              >
-                YOUTH
-                <br>
-                <em>CONNECT</em>
-              </h2>
-
-              <p class="connect-desc reveal-up delay-2">
-                The official CSI Sydney site identifies the
-                third Sunday English communion service as
-                dedicated to youth. It is a regular place for
-                young people to worship together, serve, lead
-                and connect.
-              </p>
-
-              <div class="connect-actions reveal-up delay-3">
-
-                <a
-                  class="button button-accent magnetic button-glow"
-                  href="mailto:committee@csichurchsydney.org?subject=CSI%20Sydney%20Youth%20Connect"
-                  data-magnetic="0.12"
-                >
-                  <span>
-                    Ask about Youth Connect
-                  </span>
-
-                  <span aria-hidden="true">
-                    ↗
-                  </span>
-                </a>
-
-                <a
-                  class="text-link"
-                  href="https://www.csichurchsydney.org/about-us"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <span>
-                    See official church info
-                  </span>
-
-                  <span aria-hidden="true">
-                    ↗
-                  </span>
-                </a>
-              </div>
-            </div>
-
-            <div
-              class="next-event reveal-up delay-3"
-              aria-live="polite"
-            >
-              <span class="next-event-label">
-                NEXT THIRD SUNDAY
-              </span>
-
-              <strong id="next-third-sunday">
-                —
-              </strong>
-
-              <span class="next-event-note">
-                Check with the church for any changes.
-              </span>
-            </div>
-          </div>
-        </div>
-
-        <div class="section-corner section-corner-left">
-          YOUTH / 02
-        </div>
-
-        <div class="section-corner section-corner-right">
-          CONNECT
-        </div>
-      </section>
-
-      <!-- ===================================================
-           STORY / COMMUNITY
-      ==================================================== -->
-
-      <section
-        class="story section-cream section-surface"
-        id="story"
-        aria-labelledby="story-title"
-      >
-        <div class="page-width story-top">
-
-          <div>
-            <p class="eyebrow reveal-up">
-              03 / FAITH + COMMUNITY
-            </p>
-
-            <h2
-              id="story-title"
-              class="display-heading wide reveal-up delay-1"
-            >
-              Faith that leaves
-              <br>
-              <span>room for real life.</span>
-            </h2>
-          </div>
-
-          <p class="story-intro reveal-up delay-2">
-            The youth fellowship describes itself as a warm,
-            welcoming and safe environment for open discussion
-            and dialogue. Young people are encouraged to take
-            leadership in the life of the church, including
-            readings, hymns, music and other parts of the
-            monthly English service.
-          </p>
-        </div>
-
-        <div class="story-stage page-width">
-
-          <div
-            class="story-photo photo-a reveal-scale spotlight-card"
-            data-parallax="-0.055"
-          >
-            <span class="card-glow"></span>
-
-            <img
-              src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1500&q=84"
-              alt="Friends sharing a relaxed moment together"
-              loading="lazy"
-              decoding="async"
-            >
-
-            <div
-              class="image-fallback"
-              aria-hidden="true"
-            ></div>
-
-            <div class="image-overlay-copy">
-              <span>COMMUNITY</span>
-              <span>01</span>
-            </div>
-          </div>
-
-          <div
-            class="story-photo photo-b reveal-scale delay-1 spotlight-card"
-            data-parallax="0.035"
-          >
-            <span class="card-glow"></span>
-
-            <img
-              src="https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?auto=format&fit=crop&w=1500&q=84"
-              alt="Crowd gathered in a live music setting"
-              loading="lazy"
-              decoding="async"
-            >
-
-            <div
-              class="image-fallback"
-              aria-hidden="true"
-            ></div>
-
-            <div class="image-overlay-copy">
-              <span>WORSHIP</span>
-              <span>02</span>
-            </div>
-          </div>
-
-          <div class="story-caption reveal-up">
-
-            <span class="caption-number">
-              03
-            </span>
-
-            <span>
-              WORSHIP / CONVERSATION / SERVICE
-            </span>
-
-            <span class="caption-line"></span>
-          </div>
-        </div>
-      </section>
-
-      <!-- ===================================================
-           SIGNATURE MOMENT
-      ==================================================== -->
-
-      <section
-        class="signature section-dark"
-        aria-labelledby="signature-title"
-      >
-        <div
-          class="signature-light"
-          aria-hidden="true"
-        ></div>
-
-        <div
-          class="signature-light-two"
-          aria-hidden="true"
-        ></div>
-
-        <div
-          class="signature-grid"
-          aria-hidden="true"
-        ></div>
-
-        <div class="signature-inner page-width">
-
-          <p class="eyebrow eyebrow-light reveal-up">
-            04 / SIGNATURE MOMENT
-          </p>
-
-          <div
-            class="signature-words"
-            id="signature-title"
-            aria-label="One faith, many stories, one community"
-          >
-            <span class="sig-line reveal-up">
-              ONE FAITH
-            </span>
-
-            <span class="sig-line serif reveal-up delay-1">
-              MANY STORIES
-            </span>
-
-            <span class="sig-line reveal-up delay-2">
-              ONE COMMUNITY
-            </span>
-          </div>
-
-          <div class="signature-bottom reveal-up delay-3">
-
-            <p class="signature-copy">
-              A community built across backgrounds,
-              generations and experiences — held together
-              by Christ and the calling to walk together.
-            </p>
-
-            <span class="signature-mark">
-              +
-            </span>
-          </div>
-        </div>
-      </section>
-
-      <!-- ===================================================
-           LOCATION
-      ==================================================== -->
-
-      <section
-        class="location section-cream section-surface"
-        id="location"
-        aria-labelledby="location-title"
-      >
-        <div class="page-width location-grid">
-
-          <div class="location-copy">
-
-            <p class="eyebrow reveal-up">
-              05 / FIND US
-            </p>
-
-            <h2
-              id="location-title"
-              class="display-heading reveal-up delay-1"
-            >
-              West Sydney.
-              <br>
-              <span>One familiar place.</span>
-            </h2>
-
-            <p class="lead reveal-up delay-2">
-              CSI Church Sydney gathers at 175 Walters Road,
-              Blacktown NSW 2148. Sunday service is listed
-              at 9:00 AM.
-            </p>
-
-            <div class="address-block reveal-up delay-3">
-
-              <span
-                class="address-pin"
-                aria-hidden="true"
-              >
-                +
-              </span>
-
-              <div>
-                <strong>
-                  CSI CHURCH SYDNEY
-                </strong>
-
-                <p>
-                  175 Walters Road
-                  <br>
-                  Blacktown NSW 2148
-                  <br>
-                  Australia
-                </p>
-              </div>
-            </div>
-
-            <a
-              class="button button-dark magnetic reveal-up delay-3"
-              href="https://www.google.com/maps/dir/?api=1&destination=175+Walters+Road%2C+Blacktown+NSW+2148"
-              target="_blank"
-              rel="noopener noreferrer"
-              data-magnetic="0.1"
-            >
-              <span>Get directions</span>
-              <span aria-hidden="true">↗</span>
-            </a>
-          </div>
-
-          <div
-            class="location-art reveal-scale spotlight-card"
-            aria-label="Stylised location visual for Blacktown, Sydney"
-          >
-            <span class="card-glow"></span>
-
-            <div class="map-lines"></div>
-
-            <div class="map-cross map-cross-one"></div>
-            <div class="map-cross map-cross-two"></div>
-
-            <div class="map-ring ring-1"></div>
-            <div class="map-ring ring-2"></div>
-            <div class="map-ring ring-3"></div>
-
-            <div class="map-marker">
-              <span></span>
-            </div>
-
-            <div class="map-marker-pulse"></div>
-
-            <div class="map-label">
-              BLACKTOWN / NSW
-            </div>
-
-            <div class="map-label-secondary">
-              CSI CHURCH SYDNEY
-            </div>
-
-            <div class="map-coords">
-              33°46′ S&nbsp;&nbsp; 150°54′ E
-            </div>
-
-            <div class="map-route"></div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ===================================================
-           SOCIAL
-      ==================================================== -->
-
-      <section
-        class="social section-dark"
-        id="social"
-        aria-labelledby="social-title"
-      >
-        <div class="social-glow" aria-hidden="true"></div>
-
-        <div class="page-width social-grid">
-
-          <div class="social-copy">
-
-            <p class="eyebrow eyebrow-light reveal-up">
-              06 / STAY CLOSE
-            </p>
-
-            <h2
-              id="social-title"
-              class="display-heading light reveal-up delay-1"
-            >
-              Follow the
-              <br>
-              <span>journey.</span>
-            </h2>
-
-            <p class="light-copy reveal-up delay-2">
-              The official CSI Church Sydney channels are the
-              verified public social links currently connected
-              from the church website.
-            </p>
-
-            <div class="social-links reveal-up delay-3">
-
-              <a
-                href="https://www.facebook.com/profile.php?id=100005310645488"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="social-link magnetic"
-                data-magnetic="0.08"
-              >
-                <span>Facebook</span>
-                <span aria-hidden="true">↗</span>
-              </a>
-
-              <a
-                href="https://www.youtube.com/channel/UCDvzawFMdiN3EP9vLlPzzjg"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="social-link magnetic"
-                data-magnetic="0.08"
-              >
-                <span>YouTube</span>
-                <span aria-hidden="true">↗</span>
-              </a>
-            </div>
-
-            <div class="social-note reveal-up delay-3">
-              <span></span>
-              <small>
-                OFFICIAL CHURCH CHANNELS
-              </small>
-            </div>
-          </div>
-
-          <div class="social-visual reveal-scale">
-
-            <a
-              href="https://www.facebook.com/profile.php?id=100005310645488"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="social-card spotlight-card"
-              aria-label="Visit CSI Church Sydney on Facebook"
-            >
-              <span class="card-glow"></span>
-
-              <div class="social-card-top">
-                <span>
-                  CSI CHURCH SYDNEY
-                </span>
-
-                <span>
-                  OFFICIAL
-                </span>
-              </div>
-
-              <div class="social-card-center">
-                <span class="social-plus">
-                  +
-                </span>
-
-                <span>
-                  THAT THEY ALL
-                  <br>
-                  MAY BE ONE
-                </span>
-
-                <small>
-                  FOLLOW THE JOURNEY ↗
-                </small>
-              </div>
-
-              <div class="social-card-bottom">
-                <span>
-                  BLACKTOWN / SYDNEY
-                </span>
-
-                <span>
-                  CHURCH OF SOUTH INDIA
-                </span>
-              </div>
-            </a>
-          </div>
-        </div>
-      </section>
-
-      <!-- ===================================================
-           INVITATION
-      ==================================================== -->
-
-      <section
-        class="invitation section-cream section-surface"
-        aria-labelledby="invite-title"
-      >
-        <div class="invitation-radial" aria-hidden="true"></div>
-
-        <div class="page-width invitation-inner">
-
-          <p class="eyebrow reveal-up">
-            07 / YOU'RE INVITED
-          </p>
-
-          <h2
-            id="invite-title"
-            class="invitation-title reveal-up delay-1"
-          >
-            There is room
-            <br>
-            <span>for you here.</span>
-          </h2>
-
-          <p class="invitation-copy reveal-up delay-2">
-            Come as you are. Worship with us, meet the people,
-            and take the next step when you're ready.
-          </p>
-
-          <div class="invitation-actions reveal-up delay-3">
-
-            <a
-              class="button button-dark magnetic button-large"
-              href="mailto:committee@csichurchsydney.org"
-              data-magnetic="0.1"
-            >
-              <span>
-                Connect with CSI Sydney
-              </span>
-
-              <span aria-hidden="true">
-                ↗
-              </span>
-            </a>
-
-            <a
-              class="text-link text-link-dark"
-              href="https://www.csichurchsydney.org/"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <span>
-                Visit the official church website
-              </span>
-
-              <span aria-hidden="true">
-                ↗
-              </span>
-            </a>
-          </div>
-        </div>
-      </section>
-    </main>
-
-    <!-- =====================================================
-         FOOTER
-    ====================================================== -->
-
-    <footer class="footer section-dark">
-
-      <div class="page-width footer-grid">
-
-        <div class="footer-primary">
-
-          <div class="footer-brand">
-            <span
-              class="brand-mark"
-              aria-hidden="true"
-            >
-              +
-            </span>
-
-            <span>
-              CSI SYDNEY YOUTH
-            </span>
-          </div>
-
-          <p class="footer-motto">
-            THAT THEY ALL MAY BE ONE
-          </p>
-
-          <span class="footer-rule"></span>
-        </div>
-
-        <div class="footer-address">
-
-          <p class="eyebrow eyebrow-light">
-            CSI CHURCH SYDNEY
-          </p>
-
-          <p>
-            175 Walters Road
-            <br>
-            Blacktown NSW 2148
-            <br>
-            Australia
-          </p>
-
-          <a href="mailto:committee@csichurchsydney.org">
-            committee@csichurchsydney.org
-          </a>
-        </div>
-
-        <div class="footer-links">
-
-          <a href="#top">
-            <span>Back to top</span>
-            <span aria-hidden="true">↑</span>
-          </a>
-
-          <a
-            href="https://www.csichurchsydney.org/"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <span>Official church</span>
-            <span aria-hidden="true">↗</span>
-          </a>
-
-          <a
-            href="https://www.youtube.com/channel/UCDvzawFMdiN3EP9vLlPzzjg"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <span>YouTube</span>
-            <span aria-hidden="true">↗</span>
-          </a>
+        </figure>
+        <div class="face-text">
+          <h2 class="face-name" id="face-title">Benjamin Roy</h2>
+          <p class="face-role">Youth Secretary</p>
+          <p class="face-character">Bible character: Solomon</p>
+          <p class="face-bio">Solomon could have asked for the riches of the world, yet he asked for wisdom: wisdom to lead his people and help his land prosper. The books he wrote help us learn how to live a beautiful and righteous life.</p>
         </div>
       </div>
+    </section>
 
-      <div class="page-width footer-bottom">
-
-        <span>
-          CSI SYDNEY YOUTH
-        </span>
-
-        <span>
-          ©
-          <span id="year"></span>
-          CSI CHURCH SYDNEY
-        </span>
-
-        <span>
-          THAT THEY ALL MAY BE ONE
-        </span>
+    <!-- Scene 7: credits -->
+    <section class="scene scene-contact" id="contact" data-scene="contact" aria-labelledby="contact-title">
+      <div class="scene-inner">
+        <h2 class="contact-title" id="contact-title">Message us</h2>
+        <p class="contact-lede">The best way to reach us is a direct message on Instagram. Events are mainly announced there too.</p>
+        <p class="contact-actions">
+          <a class="btn btn-primary" href="https://www.instagram.com/csichurchsydneyyouth/" target="_blank" rel="noopener" data-magnetic>@csichurchsydneyyouth on Instagram<span class="visually-hidden"> (opens in a new tab)</span></a>
+        </p>
+        <div class="credits" data-credits>
+          <p class="credits-line">CSI Sydney Youth is run by the Youth Committee of CSI Church Sydney.</p>
+          <p class="credits-line"><a class="link" href="https://www.csichurchsydney.org/" target="_blank" rel="noopener">CSI Church Sydney website<span class="visually-hidden"> (opens in a new tab)</span></a></p>
+          <p class="credits-motto">That they all may be one</p>
+        </div>
       </div>
-    </footer>
-  </div>
+    </section>
 
-  <!-- =======================================================
-       CURSOR
-  ======================================================== -->
+  </div><!-- /.scenes -->
 
-  <div
-    class="custom-cursor cursor-dot"
-    aria-hidden="true"
-  ></div>
+  <!-- Decorative overlays above the scenes -->
+  <div class="layer layer-vignette" aria-hidden="true"></div>
+  <div class="layer layer-letterbox" data-letterbox aria-hidden="true"><i class="lb lb-top"></i><i class="lb lb-bottom"></i></div>
 
-  <div
-    class="custom-cursor cursor-ring"
-    aria-hidden="true"
-  ></div>
+</div><!-- /.stage -->
+</div><!-- /.runway -->
+</div><!-- /.film -->
+</main>
 
-  <script src="index.js" defer></script>
+<!-- Order matters: data, then logic, then the cinematic layer last. -->
+<script src="events-data.js?v=1" defer></script>
+<script src="events.js?v=1" defer></script>
+<script src="site.js?v=1" defer></script>
 </body>
 </html>
