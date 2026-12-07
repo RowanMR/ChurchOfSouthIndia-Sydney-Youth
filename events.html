@@ -1,1 +1,241 @@
+<!doctype html>
+<html lang="en-AU" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Events | CSI Sydney Youth</title>
+<meta name="description" content="Upcoming and past events for CSI Sydney Youth, including Youth Connect, our monthly Bible study.">
+<meta name="theme-color" content="#0F1115">
+<meta name="color-scheme" content="dark">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Events | CSI Sydney Youth">
+<meta property="og:description" content="Youth Connect dates, and what we have done recently.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230F1115'/%3E%3Cpath d='M18 54V34a14 14 0 0 1 28 0v20z' fill='none' stroke='%23FA6A3A' stroke-width='3'/%3E%3Cpath d='M32 5v12M27 10h10' stroke='%23FEA945' stroke-width='3'/%3E%3C/svg%3E">
 
+<script>document.documentElement.className = 'js';</script>
+<style>html{background:#0F1115;color-scheme:dark}</style>
+
+<link rel="stylesheet" href="styles.css?v=1">
+</head>
+
+<body class="page-events" data-page="events">
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<!-- ============================================================
+     NAVIGATION (same as Home)
+     ============================================================ -->
+<header class="site-nav" data-nav>
+  <a class="brand" href="index.html" aria-label="CSI Sydney Youth, home">
+    <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+      <path d="M18 54V34a14 14 0 0 1 28 0v20z" fill="none" stroke="currentColor" stroke-width="3" opacity=".7"/>
+      <path d="M32 5v12M27 10h10" fill="none" stroke="currentColor" stroke-width="3"/>
+    </svg>
+    <span class="brand-name">CSI Sydney Youth</span>
+  </a>
+
+  <nav class="nav-links" aria-label="Main">
+    <a href="index.html">Home</a>
+    <a href="events.html" aria-current="page">Events</a>
+    <a href="index.html#visit">Visit</a>
+    <a href="index.html#contact">Message us</a>
+  </nav>
+
+  <button type="button" class="motion-switch" data-motion-switch aria-pressed="true">
+    <span class="motion-switch-label">Animations</span>
+    <span class="motion-switch-ui" aria-hidden="true"></span>
+  </button>
+</header>
+
+<div class="chapters">
+  <div class="chapters-progress" role="progressbar" aria-label="Page progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-progress>
+    <span class="chapters-progress-fill"></span>
+  </div>
+</div>
+
+<main id="main" class="events-main" tabindex="-1">
+
+  <!-- ============================================================
+       HERO
+       ============================================================ -->
+  <header class="events-hero">
+    <div>
+      <h1 class="events-title">Events</h1>
+      <p class="events-lede">The next Youth Connect, the calendar, and what we have done recently.</p>
+    </div>
+    <svg class="events-arch" viewBox="540 340 916 1240" aria-hidden="true" focusable="false">
+      <defs>
+        <linearGradient id="events-arch-grad" gradientUnits="userSpaceOnUse" x1="575" y1="440" x2="1420" y2="1556">
+          <stop offset="0" stop-color="#FEA945"/>
+          <stop offset=".35" stop-color="#FE6B61"/>
+          <stop offset=".72" stop-color="#FA6A3A"/>
+          <stop offset="1" stop-color="#E82F2A"/>
+        </linearGradient>
+      </defs>
+      <g fill="none" stroke="url(#events-arch-grad)" stroke-width="7" stroke-linecap="round">
+        <path d="M997.25 1554H575V857.5A422.25 422.25 0 0 1 915 443.3"/>
+        <path d="M997.25 1554H1419.5V857.5A422.25 422.25 0 0 0 1081 443.6"/>
+      </g>
+      <g fill="#FEA945">
+        <rect x="989.5" y="361" width="20" height="156"/>
+        <rect x="948" y="403" width="104" height="20"/>
+      </g>
+    </svg>
+  </header>
+
+  <!-- ============================================================
+       NEXT UP
+       events.js replaces what is inside the card. Without scripts the
+       plain text below stays.
+       ============================================================ -->
+  <section class="next-up" aria-labelledby="next-title" data-next-up>
+    <h2 id="next-title">Next up</h2>
+    <article class="next-card" data-next-card>
+      <p class="next-status">Youth Connect is our monthly Bible study</p>
+      <div class="next-body">
+        <p class="next-meta">It is usually on the third Sunday, after the service, from about 12 PM, and usually takes a break in December and January. The venue changes, so message us before you come.</p>
+        <div class="next-actions">
+          <a class="btn btn-primary" href="https://www.instagram.com/csichurchsydneyyouth/" target="_blank" rel="noopener">Message us on Instagram<span class="visually-hidden"> (opens in a new tab)</span></a>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <!-- ============================================================
+       CALENDAR
+       ============================================================ -->
+  <section class="calendar" aria-labelledby="calendar-title" data-calendar>
+    <h2 id="calendar-title">Calendar</h2>
+    <div class="calendar-bar">
+      <button type="button" class="cal-nav" data-cal-prev aria-label="Previous month">Previous</button>
+      <p class="cal-month" data-cal-month aria-live="polite"></p>
+      <button type="button" class="cal-nav" data-cal-next aria-label="Next month">Next</button>
+    </div>
+    <div class="cal-wrap">
+      <table class="cal-grid" data-cal-grid></table>
+    </div>
+    <p class="cal-legend">
+      <span class="is-confirmed">Confirmed</span>
+      <span class="is-expected">Expected, date to be confirmed</span>
+    </p>
+    <p class="cal-break" data-cal-break hidden></p>
+    <noscript><p class="events-empty">The calendar needs JavaScript. Youth Connect is usually on the third Sunday of the month, after the service, and usually takes a break in December and January.</p></noscript>
+  </section>
+
+  <!-- ============================================================
+       PAST EVENTS
+       The two entries below are the no-script fallback; events.js rebuilds
+       the list from events-data.js.
+       ============================================================ -->
+  <section class="past" aria-labelledby="past-title" data-past>
+    <h2 id="past-title">Past events</h2>
+    <div data-past-list>
+      <section class="past-year">
+        <h3 class="past-year-title">2026</h3>
+        <ul class="past-list">
+          <li class="past-card">
+            <time class="past-date" datetime="2026-11-15">Sunday 15 November</time>
+            <p class="past-name">Youth Connect: Daniel (Part 2)</p>
+            <p class="past-place">12 PM at Bungarribee Park, Blacktown</p>
+          </li>
+          <li class="past-card">
+            <time class="past-date" datetime="2026-10-18">Sunday 18 October</time>
+            <p class="past-name">Youth Connect: Daniel</p>
+            <p class="past-place">12 PM at Bungarribee Park, Blacktown</p>
+          </li>
+        </ul>
+      </section>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       ADD-EVENT HELPER
+       For the committee. Not linked from anywhere: open events.html#add
+       ============================================================ -->
+  <section class="helper" id="add" data-helper hidden aria-labelledby="add-title">
+    <h2 id="add-title" tabindex="-1">Add an event</h2>
+    <p class="helper-lede">For the committee. Fill in the form, copy the block it makes, then paste it into events-data.js on GitHub, just above the closing <code>];</code> line. The page works out whether an event is past or upcoming by itself.</p>
+
+    <div class="helper-grid">
+      <form class="helper-form" data-helper-form novalidate>
+        <div class="field">
+          <label for="f-title">Title</label>
+          <input id="f-title" name="title" type="text" autocomplete="off" maxlength="80" aria-describedby="f-title-hint f-title-error">
+          <p class="hint" id="f-title-hint">For example: Youth Connect: Daniel</p>
+          <p class="field-error" id="f-title-error" data-error-for="title"></p>
+        </div>
+
+        <div class="field">
+          <label for="f-date">Date</label>
+          <input id="f-date" name="date" type="date" aria-describedby="f-date-hint f-date-error">
+          <p class="hint" id="f-date-hint">Pick the day. Dates are in Sydney.</p>
+          <p class="field-error" id="f-date-error" data-error-for="date"></p>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="f-start">Start time</label>
+            <input id="f-start" name="start" type="time" aria-describedby="f-start-error">
+            <p class="field-error" id="f-start-error" data-error-for="start"></p>
+          </div>
+          <div class="field">
+            <label for="f-end">End time</label>
+            <input id="f-end" name="end" type="time" aria-describedby="f-end-hint f-end-error">
+            <p class="hint" id="f-end-hint">Leave empty if you do not know it.</p>
+            <p class="field-error" id="f-end-error" data-error-for="end"></p>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="f-venue">Venue</label>
+          <input id="f-venue" name="venue" type="text" autocomplete="off" maxlength="120" aria-describedby="f-venue-hint f-venue-error">
+          <p class="hint" id="f-venue-hint">Where it is held. Optional.</p>
+          <p class="field-error" id="f-venue-error" data-error-for="venue"></p>
+        </div>
+
+        <div class="field">
+          <label for="f-address">Address or suburb</label>
+          <input id="f-address" name="address" type="text" autocomplete="off" maxlength="160" aria-describedby="f-address-error">
+          <p class="field-error" id="f-address-error" data-error-for="address"></p>
+        </div>
+
+        <div class="field">
+          <label for="f-note">Note</label>
+          <textarea id="f-note" name="note" rows="3" maxlength="300" aria-describedby="f-note-hint f-note-error"></textarea>
+          <p class="hint" id="f-note-hint">Anything people should know. Optional.</p>
+          <p class="field-error" id="f-note-error" data-error-for="note"></p>
+        </div>
+
+        <div class="field">
+          <label for="f-link">Link</label>
+          <input id="f-link" name="link" type="url" autocomplete="off" inputmode="url" maxlength="300" aria-describedby="f-link-hint f-link-error">
+          <p class="hint" id="f-link-hint">A page with more details. Optional. It must start with https://</p>
+          <p class="field-error" id="f-link-error" data-error-for="link"></p>
+        </div>
+
+        <div class="helper-actions">
+          <button type="submit" class="btn btn-primary">Make the block</button>
+          <button type="button" class="btn btn-quiet" data-helper-reset>Clear the form</button>
+        </div>
+      </form>
+
+      <div class="helper-output">
+        <h3>The block to paste</h3>
+        <pre class="helper-code" data-helper-code>Fill in the form and the block will appear here.</pre>
+        <div class="helper-actions">
+          <button type="button" class="btn btn-primary" data-helper-copy disabled>Copy the block</button>
+          <button type="button" class="btn" data-helper-ics disabled>Download a calendar preview</button>
+        </div>
+        <p class="helper-status" data-helper-status aria-live="polite"></p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- Order matters: data, then logic, then the cinematic layer last. -->
+<script src="events-data.js?v=1" defer></script>
+<script src="events.js?v=1" defer></script>
+<script src="site.js?v=1" defer></script>
+</body>
+</html>
